@@ -1,0 +1,110 @@
+[
+  {
+    "id": "text_1",
+    "category": "text_lookup",
+    "question": "What was Helios Cloud Systems' total FY2026 annual revenue and year-over-year growth?",
+    "expected_answer": "$240 million total revenue with 48% year-over-year growth.",
+    "expected_sources": ["q4_cloud_report.pdf"],
+    "expected_modalities": ["text"],
+    "required_keywords": ["240", "48%"]
+  },
+  {
+    "id": "text_2",
+    "category": "text_lookup",
+    "question": "By how much did median global query latency drop from Q1 to Q4?",
+    "expected_answer": "From 410ms in Q1 to 168ms in Q4.",
+    "expected_sources": ["q4_cloud_report.pdf"],
+    "expected_modalities": ["text"],
+    "required_keywords": ["410", "168"]
+  },
+  {
+    "id": "bm25_1",
+    "category": "exact_keyword_bm25",
+    "question": "What exact value of rrf_k, dense_weight, and sparse_weight are used in hybrid fusion?",
+    "expected_answer": "rrf_k = 60, dense_weight = 0.65, sparse_weight = 0.35.",
+    "expected_sources": ["retrieval_notes.md"],
+    "expected_modalities": ["text"],
+    "required_keywords": ["60", "0.65", "0.35"]
+  },
+  {
+    "id": "bm25_2",
+    "category": "exact_keyword_bm25",
+    "question": "What is the AWS monthly budget alert threshold mentioned in the policy?",
+    "expected_answer": "$1.00 USD.",
+    "expected_sources": ["q4_cloud_report.pdf"],
+    "expected_modalities": ["text"],
+    "required_keywords": ["1.00"]
+  },
+  {
+    "id": "table_1",
+    "category": "table_reading",
+    "question": "What was the gross margin and p95 latency of the Enterprise AI Cloud segment?",
+    "expected_answer": "74.5% gross margin and 168ms p95 latency.",
+    "expected_sources": ["q4_cloud_report.pdf"],
+    "expected_modalities": ["table"],
+    "required_keywords": ["74.5%", "168"]
+  },
+  {
+    "id": "table_2",
+    "category": "table_reading",
+    "question": "Which segment had the lowest p95 latency, and what was its SLA uptime?",
+    "expected_answer": "Managed Postgres had the lowest p95 latency at 89ms with 99.98% SLA uptime.",
+    "expected_sources": ["q4_cloud_report.pdf"],
+    "expected_modalities": ["table"],
+    "required_keywords": ["Managed Postgres", "89", "99.98%"]
+  },
+  {
+    "id": "chart_1",
+    "category": "chart_reading",
+    "question": "Looking at the FY2026 quarterly revenue chart, what was revenue in Q1, Q2, Q3, and Q4?",
+    "expected_answer": "Q1: $42M, Q2: $51M, Q3: $63M, Q4: $84M.",
+    "expected_sources": ["q4_cloud_report.pdf"],
+    "expected_modalities": ["image"],
+    "required_keywords": ["42", "51", "63", "84"]
+  },
+  {
+    "id": "chart_2",
+    "category": "chart_reading",
+    "question": "By what percentage did Q4 2026 revenue grow compared to Q1 2026 in Figure 1?",
+    "expected_answer": "+100% (doubled from $42M in Q1 to $84M in Q4).",
+    "expected_sources": ["q4_cloud_report.pdf"],
+    "expected_modalities": ["image"],
+    "required_keywords": ["100%", "84", "42"]
+  },
+  {
+    "id": "diagram_1",
+    "category": "diagram_reasoning",
+    "question": "According to the LensRAG architecture diagram, what are the four steps of the ingestion pipeline?",
+    "expected_answer": "1. Parse (CPU), 2. Vision Summarize, 3. Summary Index, 4. Raw DocStore.",
+    "expected_sources": ["lensrag_architecture.png"],
+    "expected_modalities": ["image"],
+    "required_keywords": ["Parse", "Summarize", "Index", "DocStore"]
+  },
+  {
+    "id": "diagram_2",
+    "category": "diagram_reasoning",
+    "question": "In the architecture diagram, what condition triggers the Query Rewrite Loop?",
+    "expected_answer": "When the CRAG grader relevance score is below 0.45.",
+    "expected_sources": ["lensrag_architecture.png"],
+    "expected_modalities": ["image"],
+    "required_keywords": ["0.45"]
+  },
+  {
+    "id": "cross_modal_1",
+    "category": "cross_modal",
+    "question": "How often should production API keys and credentials be rotated, and what image width limit is enforced during ingestion?",
+    "expected_answer": "Keys rotate every 90 days and images are resized to max 1024px wide.",
+    "expected_sources": ["retrieval_notes.md", "q4_cloud_report.pdf"],
+    "expected_modalities": ["text"],
+    "required_keywords": ["90", "1024"]
+  },
+  {
+    "id": "policy_1",
+    "category": "crag_rewrite",
+    "question": "What groundedness threshold causes the self-correction loop to regenerate an answer?",
+    "expected_answer": "Score below 0.65 triggers regeneration (max 1 retry).",
+    "expected_sources": ["lensrag_architecture.png", "retrieval_notes.md"],
+    "expected_modalities": ["text", "image"],
+    "required_keywords": ["0.65"]
+  }
+]
