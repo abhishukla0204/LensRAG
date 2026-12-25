@@ -1,6 +1,6 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["backend"]
+pythonpath = [".", "backend"]
 addopts = "-v --tb=short"
 filterwarnings = [
     "ignore::DeprecationWarning",
