@@ -23,9 +23,11 @@ build/
 # Root Node (installed by Neon CLI)
 node_modules/
 
-# Local persistent data & uploads
+# Local persistent data & uploads (keep small public sample_docs for demos & evals)
 data/*
 !data/.gitkeep
+!data/sample_docs/
+!data/sample_docs/*
 *.db
 *.db-shm
 *.db-wal
