@@ -38,15 +38,14 @@ frontend/dist/
 frontend/.vite/
 *.tsbuildinfo
 
-# Eval generated runs (keep golden dataset!)
+# Eval generated runs (track canonical latest_report.md + golden dataset)
 eval/results/*.json
 eval/results/*.md
 !eval/results/.gitkeep
+!eval/results/latest_report.md
 
 # OS / IDE
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-.neon
-node_modules/
