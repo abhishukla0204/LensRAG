@@ -1,9 +1,15 @@
-# LensRAG — Multimodal Agentic RAG Workbench
+<div align="center">
+  <img src="logo/logo-without-name.png" alt="LensRAG logo" width="130" />
 
-[![CI](https://img.shields.io/badge/CI-pytest%20%2B%20vite%20%2B%20docker-22d3ee?style=flat-square)](#)
-[![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph%20CRAG-34d399?style=flat-square)](#)
-[![Gemini API](https://img.shields.io/badge/LLM%20%26%20Embeddings-Gemini%20API%20(Free%20Tier)-a78bfa?style=flat-square)](#)
-[![Qdrant](https://img.shields.io/badge/Vector%20DB-Qdrant%20%2B%20BM25%20RRF-fbbf24?style=flat-square)](#)
+  <h1>LensRAG — Multimodal Agentic RAG Workbench</h1>
+
+  <p>
+    <a href="https://github.com/abhishukla0204/LensRAG/actions"><img src="https://img.shields.io/badge/CI-pytest%20%2B%20vite%20%2B%20docker-22d3ee?style=flat-square" alt="CI" /></a>
+    <img src="https://img.shields.io/badge/Orchestration-LangGraph%20CRAG-34d399?style=flat-square" alt="LangGraph CRAG" />
+    <img src="https://img.shields.io/badge/LLM%20%26%20Embeddings-Gemini%20API%20(Free%20Tier)-a78bfa?style=flat-square" alt="Gemini API" />
+    <img src="https://img.shields.io/badge/Vector%20DB-Neon%20pgvector%20%2F%20Qdrant%20%2B%20BM25-fbbf24?style=flat-square" alt="Neon pgvector / Qdrant" />
+  </p>
+</div>
 
 A production-structured **Multimodal Corrective RAG (CRAG)** system over **PDFs (text + tables + charts/figures), plain text/Markdown, CSVs, and standalone images**. Built around the **Summary-Indexed Multi-Vector Retriever** pattern, **Hybrid Dense + BM25 RRF retrieval**, a **cyclic LangGraph self-correction graph**, persistent SQLite/Postgres checkpointing, optional **LangSmith tracing**, and a polished **React + TypeScript Visual Proof UI**—all runnable locally or on **$0/month free tiers**.
 
