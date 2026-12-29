@@ -134,8 +134,14 @@ export default function App() {
     [...messages].reverse().find((m) => m.response)?.response ||
     null;
 
+  const evidenceCount = selectedResponse
+    ? selectedResponse.retrieved_images_b64.length +
+      selectedResponse.retrieved_texts.length +
+      selectedResponse.web_results.length
+    : 0;
+
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${evidenceOpen ? "evidence-open" : ""}`}>
       <Sidebar
         documents={documents}
         stats={stats}
@@ -153,6 +159,8 @@ export default function App() {
         mode={mode}
         topK={topK}
         loading={loading}
+        evidenceOpen={evidenceOpen}
+        evidenceCount={evidenceCount}
         onModeChange={setMode}
         onTopKChange={setTopK}
         onNewThread={handleNewThread}
@@ -167,8 +175,8 @@ export default function App() {
 
       <EvidenceDrawer
         response={selectedResponse}
-        mobileOpen={evidenceOpen}
-        onCloseMobile={() => setEvidenceOpen(false)}
+        open={evidenceOpen}
+        onClose={() => setEvidenceOpen(false)}
       />
     </div>
   );

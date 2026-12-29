@@ -6,19 +6,21 @@ import type { QueryResponse, RetrievedEvidence } from "../types";
 
 interface EvidenceDrawerProps {
   response: QueryResponse | null;
-  mobileOpen: boolean;
-  onCloseMobile: () => void;
+  open: boolean;
+  onClose: () => void;
 }
 
 type FilterKey = "all" | "image" | "table" | "text" | "web";
 
 export function EvidenceDrawer({
   response,
-  mobileOpen,
-  onCloseMobile,
+  open,
+  onClose,
 }: EvidenceDrawerProps) {
   const [filter, setFilter] = useState<FilterKey>("all");
   const [zoomed, setZoomed] = useState<RetrievedEvidence | null>(null);
+
+  if (!open) return null;
 
   const images = response?.retrieved_images_b64 || [];
   const tables = (response?.retrieved_texts || []).filter((e) => e.modality === "table");
@@ -38,17 +40,22 @@ export function EvidenceDrawer({
 
   return (
     <>
-      <aside className={`evidence-pane ${mobileOpen ? "mobile-open" : ""}`}>
+      <div className="evidence-backdrop" onClick={onClose} aria-hidden="true" />
+      <aside className="evidence-pane" aria-label="Visual Proof and Sources">
         <div className="evidence-header">
           <div className="evidence-title">
             <Eye size={15} color="#22d3ee" /> Visual Proof & Sources
           </div>
           <button
-            className="icon-btn mobile-only mobile-evidence-btn"
-            onClick={onCloseMobile}
-            aria-label="Close evidence panel"
+            className="icon-btn evidence-close-btn"
+            onClick={() => {
+              setZoomed(null);
+              onClose();
+            }}
+            title="Close Visual Proof & Sources"
+            aria-label="Close Visual Proof & Sources"
           >
-            <X size={16} />
+            <X size={15} />
           </button>
         </div>
 

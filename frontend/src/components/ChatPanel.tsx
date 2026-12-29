@@ -21,6 +21,8 @@ interface ChatPanelProps {
   mode: PipelineMode;
   topK: number;
   loading: boolean;
+  evidenceOpen: boolean;
+  evidenceCount: number;
   onModeChange: (mode: PipelineMode) => void;
   onTopKChange: (topK: number) => void;
   onNewThread: () => void;
@@ -55,6 +57,8 @@ export function ChatPanel({
   mode,
   topK,
   loading,
+  evidenceOpen,
+  evidenceCount,
   onModeChange,
   onTopKChange,
   onNewThread,
@@ -136,13 +140,20 @@ export function ChatPanel({
           <button className="ghost-btn" onClick={onNewThread} title="Start new conversation thread">
             <RotateCcw size={13} /> New
           </button>
-          <button
-            className="ghost-btn mobile-only mobile-evidence-btn"
-            onClick={onOpenEvidence}
-            title="Show retrieved visual proof"
-          >
-            <Eye size={13} /> Proof
-          </button>
+          {!evidenceOpen && (
+            <button
+              className="ghost-btn evidence-toggle-btn"
+              onClick={onOpenEvidence}
+              title="Open Visual Proof & Sources panel"
+            >
+              <Eye size={13} />
+              <span className="label-long">Visual Proof & Sources</span>
+              <span className="label-short">Sources</span>
+              {evidenceCount > 0 && (
+                <span className="evidence-count-badge">{evidenceCount}</span>
+              )}
+            </button>
+          )}
         </div>
       </header>
 
