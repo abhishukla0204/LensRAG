@@ -52,7 +52,13 @@ export function Sidebar({
   return (
     <aside className={`sidebar ${mobileOpen ? "mobile-open" : ""}`}>
       <div className="brand-header">
-        <div className="brand-mark">LR</div>
+        <img
+          src="/logo-mark.png"
+          alt="LensRAG logo"
+          className="brand-logo"
+          width={36}
+          height={36}
+        />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="brand-title">LensRAG</div>
           <div className="brand-sub">Multimodal Agentic RAG</div>
